@@ -118,6 +118,8 @@ FREE AND OPEN SOURCE
 Every feature is free — no tiers, no daily cap, no license key.
 https://github.com/bommireddy30/focus-tube
 
+The popup includes one link to another app by the same developer (Tomato Potato, an expense tracker on Google Play). No ads, no tracking.
+
 Available in English, Español, Português, Français, Deutsch, Italiano, Nederlands, Polski, Română, Türkçe, Русский, Українська, 日本語, 한국어, 简体中文, 繁體中文, हिन्दी, Bahasa Indonesia, Bahasa Melayu, Filipino, Tiếng Việt, and ไทย.
 ```
 

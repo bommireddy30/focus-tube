@@ -137,6 +137,9 @@
   "cat_Uncategorized": { "message": "Tanpa kategori" },
   "cat_Other": { "message": "Lainnya" },
 
+  "promoEyebrow": { "message": "Dari pembuat Focus Tube" },
+  "promoSub": { "message": "Catat dan setujui pengeluaran tim Anda. Gratis di Google Play." },
+
   "rateUs": { "message": "Beri kami rating & bantu Focus Tube menjangkau lebih banyak orang" },
   "changesApply": { "message": "Perubahan langsung berlaku" },
   "disclaimer": { "message": "Tidak resmi · tidak berafiliasi dengan YouTube atau Google" }

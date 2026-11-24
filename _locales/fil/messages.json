@@ -137,6 +137,9 @@
   "cat_Uncategorized": { "message": "Walang kategorya" },
   "cat_Other": { "message": "Iba pa" },
 
+  "promoEyebrow": { "message": "Mula sa gumawa ng Focus Tube" },
+  "promoSub": { "message": "Subaybayan at aprubahan ang gastos ng iyong team. Libre sa Google Play." },
+
   "rateUs": { "message": "I-rate kami at tulungan ang Focus Tube na umabot sa mas maraming tao" },
   "changesApply": { "message": "Agad na nagkakabisa ang mga pagbabago" },
   "disclaimer": { "message": "Hindi opisyal · walang kaugnayan sa YouTube o Google" }

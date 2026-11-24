@@ -767,6 +767,49 @@ footer {
    inside <footer>) because sticky is bounded by its containing block — in
    the footer it could only stick within the footer itself. The faded
    backdrop keeps scrolled content from showing through around the pill. */
+/* Cross-promo for the developer's other app — quiet by design, a plain card
+   that sits below the tab panels and never competes with the controls. */
+.promo-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  text-decoration: none;
+  color: var(--text-primary);
+}
+.promo-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+.promo-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.promo-eyebrow {
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+.promo-title {
+  font-size: 13px;
+  font-weight: 700;
+}
+.promo-sub {
+  font-size: 11px;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+.promo-arrow {
+  font-size: 20px;
+  color: var(--text-secondary);
+}
+
 .rate-us-bar {
   position: sticky;
   bottom: 0;

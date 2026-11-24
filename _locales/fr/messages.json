@@ -137,6 +137,9 @@
   "cat_Uncategorized": { "message": "Sans catégorie" },
   "cat_Other": { "message": "Autre" },
 
+  "promoEyebrow": { "message": "Par le créateur de Focus Tube" },
+  "promoSub": { "message": "Suivez et validez les dépenses de votre équipe. Gratuit sur Google Play." },
+
   "rateUs": { "message": "Notez-nous et aidez Focus Tube à toucher plus de monde" },
   "changesApply": { "message": "Les changements s’appliquent immédiatement" },
   "disclaimer": { "message": "Non officiel · sans lien avec YouTube ou Google" }

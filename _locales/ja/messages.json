@@ -137,6 +137,9 @@
   "cat_Uncategorized": { "message": "未分類" },
   "cat_Other": { "message": "その他" },
 
+  "promoEyebrow": { "message": "Focus Tube の開発者による新アプリ" },
+  "promoSub": { "message": "チームの経費を記録・承認。Google Play で無料。" },
+
   "rateUs": { "message": "評価して Focus Tube をもっと多くの人に届けてください" },
   "changesApply": { "message": "変更はすぐに反映されます" },
   "disclaimer": { "message": "非公式 · YouTube および Google とは無関係です" }

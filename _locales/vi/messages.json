@@ -137,6 +137,9 @@
   "cat_Uncategorized": { "message": "Chưa phân loại" },
   "cat_Other": { "message": "Khác" },
 
+  "promoEyebrow": { "message": "Từ nhà phát triển Focus Tube" },
+  "promoSub": { "message": "Theo dõi và duyệt chi tiêu của nhóm bạn. Miễn phí trên Google Play." },
+
   "rateUs": { "message": "Đánh giá chúng tôi & giúp Focus Tube đến với nhiều người hơn" },
   "changesApply": { "message": "Thay đổi có hiệu lực ngay" },
   "disclaimer": { "message": "Không chính thức · không liên kết với YouTube hoặc Google" }

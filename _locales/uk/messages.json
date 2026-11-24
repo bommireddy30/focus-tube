@@ -137,6 +137,9 @@
   "cat_Uncategorized": { "message": "Без категорії" },
   "cat_Other": { "message": "Інше" },
 
+  "promoEyebrow": { "message": "Від творця Focus Tube" },
+  "promoSub": { "message": "Відстежуйте й погоджуйте витрати команди. Безкоштовно в Google Play." },
+
   "rateUs": { "message": "Оцініть нас і допоможіть Focus Tube знайти більше людей" },
   "changesApply": { "message": "Зміни застосовуються одразу" },
   "disclaimer": { "message": "Неофіційно · не пов'язано з YouTube чи Google" }

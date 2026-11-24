@@ -137,6 +137,9 @@
   "cat_Uncategorized": { "message": "Zonder categorie" },
   "cat_Other": { "message": "Overig" },
 
+  "promoEyebrow": { "message": "Van de maker van Focus Tube" },
+  "promoSub": { "message": "Houd de uitgaven van je team bij en keur ze goed. Gratis in Google Play." },
+
   "rateUs": { "message": "Beoordeel ons en help Focus Tube meer mensen te bereiken" },
   "changesApply": { "message": "Wijzigingen gelden meteen" },
   "disclaimer": { "message": "Onofficieel · niet verbonden aan YouTube of Google" }

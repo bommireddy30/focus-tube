@@ -137,6 +137,9 @@
   "cat_Uncategorized": { "message": "Necategorizat" },
   "cat_Other": { "message": "Altele" },
 
+  "promoEyebrow": { "message": "De la creatorul Focus Tube" },
+  "promoSub": { "message": "Urmărește și aprobă cheltuielile echipei tale. Gratuit pe Google Play." },
+
   "rateUs": { "message": "Evaluează-ne și ajută Focus Tube să ajungă la mai mulți oameni" },
   "changesApply": { "message": "Modificările se aplică imediat" },
   "disclaimer": { "message": "Neoficial · neafiliat cu YouTube sau Google" }

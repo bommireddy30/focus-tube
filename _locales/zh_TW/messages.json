@@ -137,6 +137,9 @@
   "cat_Uncategorized": { "message": "未分類" },
   "cat_Other": { "message": "其他" },
 
+  "promoEyebrow": { "message": "來自 Focus Tube 的開發者" },
+  "promoSub": { "message": "記錄並核准團隊支出。Google Play 免費下載。" },
+
   "rateUs": { "message": "為我們評分，幫助 Focus Tube 被更多人看見" },
   "changesApply": { "message": "變更立即生效" },
   "disclaimer": { "message": "非官方 · 與 YouTube 或 Google 無關" }

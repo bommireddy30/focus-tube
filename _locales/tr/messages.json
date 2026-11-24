@@ -137,6 +137,9 @@
   "cat_Uncategorized": { "message": "Kategorisiz" },
   "cat_Other": { "message": "Diğer" },
 
+  "promoEyebrow": { "message": "Focus Tube'un geliştiricisinden" },
+  "promoSub": { "message": "Ekibinizin harcamalarını takip edin ve onaylayın. Google Play'de ücretsiz." },
+
   "rateUs": { "message": "Bizi değerlendir, Focus Tube'un daha çok kişiye ulaşmasına yardım et" },
   "changesApply": { "message": "Değişiklikler anında uygulanır" },
   "disclaimer": { "message": "Resmi değildir · YouTube veya Google ile bağlantılı değildir" }

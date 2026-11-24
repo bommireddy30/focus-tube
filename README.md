@@ -813,5 +813,23 @@ listing-only Arabic locale (`ar`: name, summary, tooltip) and dashboard
 description cover Saudi Arabia, Egypt and the Gulf. `STORE_LISTING.md`'s
 off-listing section now lists the markets to watch in Analytics and
 where to seed outside traffic in each new market.
-`focus-tube-v3.8.13.zip` is packaged and ready to upload (older zips
+
+**3.8.14 release notes:** fixes Shorts leaking through in UI languages where YouTube
+translates the word itself (Japanese "ショート", Ukrainian "YouTube
+Shorts"): the sidebar entry is now matched by its `/shorts/` link
+rather than its label, the filter chip and shelf headings match the
+label read off that sidebar entry plus a fallback list
+(`SHORTS_LABELS` in `content.js`), and shelves holding nothing but
+Shorts are hidden whole, which also removes topic-titled Shorts shelves
+("Simple Dinner Recipes") that used to linger as empty headings. Every
+non-English listing now has localized YouTube search/watch screenshots
+(`store-assets/capture-youtube.js`), and Arabic gets its popup shots.
+
+Also in 3.8.14: the popup has a small card, below the settings and above
+"Rate us", linking to Tomato Potato, the same developer's expense-tracking
+app on Google Play (`promoEyebrow`/`promoSub` in every popup locale; the
+link carries `utm_source=focus_tube` so installs show up in Play Console).
+It is popup-only, never injected into YouTube, and disclosed in the
+listing description. `manifest.json` bumped 3.8.13 → 3.8.14.
+`focus-tube-v3.8.14.zip` is packaged and ready to upload (older zips
 removed).

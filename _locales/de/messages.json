@@ -137,6 +137,9 @@
   "cat_Uncategorized": { "message": "Ohne Kategorie" },
   "cat_Other": { "message": "Sonstige" },
 
+  "promoEyebrow": { "message": "Vom Entwickler von Focus Tube" },
+  "promoSub": { "message": "Ausgaben deines Teams erfassen und freigeben. Kostenlos bei Google Play." },
+
   "rateUs": { "message": "Bewerte uns & hilf Focus Tube, mehr Menschen zu erreichen" },
   "changesApply": { "message": "Änderungen gelten sofort" },
   "disclaimer": { "message": "Inoffiziell · nicht mit YouTube oder Google verbunden" }
