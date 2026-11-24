@@ -147,10 +147,30 @@
     "yt-chip-cloud-chip-view-model, yt-tab-shape, [role='tab'], a[role='tab'], " +
     "tp-yt-paper-tabs a, yt-tab-group-shape a";
 
+  // Matched by link, not label: the label is translated in some UI
+  // languages (Japanese "ショート", Ukrainian "YouTube Shorts").
   const NAV_SELECTORS = [
+    "ytd-guide-entry-renderer:has(a[href='/shorts/'])",
+    "ytd-mini-guide-entry-renderer:has(a[href='/shorts/'])",
     "ytd-guide-entry-renderer:has(a[title='Shorts'])",
     "ytd-mini-guide-entry-renderer:has(a[title='Shorts'])",
   ];
+
+  // YouTube's own word for Shorts, used to match the filter chip and shelf
+  // headings, which carry no structural marker. Most UI languages keep the
+  // English "Shorts"; the rest are listed here, and shortsLabels() also
+  // reads the live label off the sidebar's Shorts entry (found by its
+  // href), so a translation missing from this list is still caught
+  // whenever the sidebar has rendered.
+  const SHORTS_LABELS = ["Shorts", "ショート", "YouTube Shorts"];
+
+  // Shelf wrappers that YouTube fills with Shorts only. Hiding each Short
+  // individually would leave the shelf's heading behind on an empty row,
+  // and topic-titled Shorts shelves ("Simple Dinner Recipes") never match
+  // a "Shorts" heading in the first place.
+  const SHORTS_SHELF_SELECTOR = "grid-shelf-view-model, ytd-reel-shelf-renderer";
+  const SHORTS_ITEM_SELECTOR = `${GENERIC_SHORTS_LINK}, ytm-shorts-lockup-view-model`;
+  const NON_SHORTS_VIDEO_LINK = "a[href^='/watch']";
 
   // Mixes are YouTube's auto-generated "personalized" radio playlists
   // ("Mixes for you", "Your Mix", "Mix" cards inside ordinary shelves).
@@ -459,24 +479,48 @@
 
   // ---- Category passes ---------------------------------------------------
 
-  function hideShelvesByHeading(headingText) {
+  // `headings`/`texts` take one string or several (e.g. shortsLabels()).
+  function hideShelvesByHeading(headings) {
     let count = 0;
+    const wanted = new Set([].concat(headings));
     const headingSelectors = "#title, [id='title'], span.title, yt-formatted-string#title, h2";
     for (const el of deepQueryAll(headingSelectors)) {
       const txt = el.textContent && el.textContent.trim();
-      if (txt !== headingText) continue;
+      if (!wanted.has(txt)) continue;
       if (findAndHideContainer(el)) count++;
     }
     return count;
   }
 
-  function hideChipsAndTabsByText(text) {
+  function hideChipsAndTabsByText(texts) {
     let count = 0;
-    const wanted = text.trim().toLowerCase();
+    const wanted = new Set([].concat(texts).map((t) => t.trim().toLowerCase()));
     deepQueryAll(CHIP_SELECTOR).forEach((el) => {
       const txt = el.textContent && el.textContent.trim().toLowerCase();
-      if (txt === wanted && hideEl(el)) count++;
+      if (wanted.has(txt) && hideEl(el)) count++;
     });
+    return count;
+  }
+
+  function shortsLabels() {
+    const labels = new Set(SHORTS_LABELS);
+    for (const a of deepQueryAll("a[href='/shorts/'][title]")) {
+      const title = a.getAttribute("title").trim();
+      if (title) labels.add(title);
+    }
+    return [...labels];
+  }
+
+  // A shelf counts as a Shorts shelf only if it holds Shorts and no regular
+  // videos, so a mixed shelf keeps its regular videos (its Shorts still go
+  // through hideLooseShorts).
+  function hideShortsShelves() {
+    let count = 0;
+    for (const shelf of deepQueryAll(SHORTS_SHELF_SELECTOR)) {
+      if (alreadyHandled(shelf)) continue;
+      if (!shelf.querySelector(SHORTS_ITEM_SELECTOR) || shelf.querySelector(NON_SHORTS_VIDEO_LINK)) continue;
+      if (hideEl(shelf)) count++;
+    }
     return count;
   }
 
@@ -959,7 +1003,7 @@
 
     if (settings.blockShortsLinks) {
       hideNavEntries();
-      hideChipsAndTabsByText("Shorts");
+      hideChipsAndTabsByText(shortsLabels());
     }
 
     if (settings.disableAutoplay) {
@@ -971,11 +1015,11 @@
     }
 
     if (settings.blockShelves && (surface === "home" || surface === "subscriptions")) {
-      hiddenCount += hideShelvesByHeading("Shorts");
+      hiddenCount += hideShelvesByHeading(shortsLabels()) + hideShortsShelves();
     }
 
     if (settings.blockSearchShorts && surface === "search") {
-      hiddenCount += hideShelvesByHeading("Shorts");
+      hiddenCount += hideShelvesByHeading(shortsLabels()) + hideShortsShelves();
     }
 
     if (settings.blockLooseShorts) {

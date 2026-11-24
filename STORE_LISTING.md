@@ -1242,12 +1242,22 @@ https://github.com/bommireddy30/focus-tube
 
 ## Localized assets (per language)
 
-Ready: `store-assets/<lang>/` for `ja`, `de`, `hi`, `id`, `ms`, `fil`, `vi`,
-`th`, `ro`, `pt_BR`, `pt_PT`, `es`, `fr`, `ru`, `it`, `ko`, `zh_CN`,
-`zh_TW`, `tr`, `pl`, `nl`, and `uk` each hold `popup-blocking.png` and `popup-stats.png`
-(1280x800, 24-bit, no alpha): the real popup rendered in that language
-with the same demo data as the English shots, plus translated
-headline/pill copy. Regenerate with `store-assets/capture-localized.js`.
+Ready: `store-assets/<lang>/` for every non-English listing (`ja`, `de`,
+`hi`, `id`, `ms`, `fil`, `vi`, `th`, `ro`, `pt_BR`, `pt_PT`, `es`, `fr`,
+`ru`, `it`, `ko`, `zh_CN`, `zh_TW`, `tr`, `pl`, `nl`, `uk`, `ar`) holds
+four localized shots (1280x800, 24-bit, no alpha):
+- `popup-blocking.png`, `popup-stats.png`: the real popup rendered in
+  that language with the same demo data as the English shots, plus
+  translated headline/pill copy (`store-assets/capture-localized.js`).
+  Arabic's popup is English (listing-only locale), so its Arabic
+  headline copy sits next to the English popup and the footer says the
+  UI is in English.
+- `youtube-search.png`, `youtube-watch.png`: live, signed-out YouTube in
+  that market's UI language and region with Focus Tube on, so the Shorts
+  shelf, chip, and sidebar entry are visibly gone from a local-language
+  page (`store-assets/capture-youtube.js`). Spanish's watch page was
+  captured with region PE: the MX up-next kept serving a video not
+  suitable for a store listing.
 
 CWS allows **5 screenshots per language**, and each language has its own
 set. In the dashboard, switch the listing language and upload exactly
@@ -1255,14 +1265,13 @@ these 5, in this order:
 
 1. `store-assets/<lang>/popup-blocking.png`
 2. `store-assets/<lang>/popup-stats.png`
-3. `store-assets/youtube-home.png`
-4. `store-assets/youtube-search.png`
-5. `store-assets/youtube-watch.png`
+3. `store-assets/<lang>/youtube-search.png`
+4. `store-assets/<lang>/youtube-watch.png`
+5. `store-assets/youtube-home.png` (shared: the home feed needs a
+   signed-in account, and signed-out YouTube now shows an empty home)
 
-That is the English set with the two popup shots swapped for the
-localized ones. **Arabic** has no localized popup shots (its popup is
-English), so it uses the plain English set of 5. If a language arrives pre-filled with the English
-screenshots, delete the two English popup shots before adding these.
+If a language arrives pre-filled with the English screenshots, delete
+them before adding these.
 The promo tiles are the same for every language.
 
 ## Off-listing signals (they move ranking as much as copy does)

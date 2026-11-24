@@ -140,6 +140,23 @@ const COPY = {
     },
     footer: "मुफ़्त · प्राइवेट · अकाउंट नहीं",
   },
+  // The popup itself stays English for ar (listing-only locale), so the
+  // copy says so in the footer rather than implying an Arabic UI.
+  ar: {
+    font: `"Segoe UI", "Tahoma", sans-serif`,
+    dir: "rtl",
+    blocking: {
+      headline: "احظر Shorts وقوائم Mix والقنوات التي تختارها",
+      sub: "حظر حقيقي، لا مجرد اقتراح – أخفِ Shorts وقوائم Mix وأي قناة في كل مكان على YouTube.",
+      pills: ["مجاني", "خاص", "بلا حساب", "بلا إعلانات"],
+    },
+    stats: {
+      headline: "اعرف أين يذهب وقتك على YouTube",
+      sub: "تفصيل حسب فئات YouTube نفسها، مع الاتجاه اليومي والأسبوعي والشهري – على جهازك فقط.",
+      pills: ["مجاني", "خاص", "على جهازك فقط", "بلا حساب"],
+    },
+    footer: "مجاني · خاص · واجهة الإضافة بالإنجليزية",
+  },
   pt_BR: {
     font: `"Segoe UI", sans-serif`,
     blocking: {
@@ -397,18 +414,18 @@ function template(lang, kind, popupFile) {
   p{font-size:${cjk ? 17 : 18}px;line-height:1.6;color:#585858;margin:0 0 26px}
   .pills{display:flex;flex-wrap:wrap;gap:12px}
   .pill{background:#fff;border-radius:999px;padding:10px 20px;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.07)}
-  .foot{position:absolute;left:64px;bottom:64px;font:600 14px ${c.font};color:#585858;display:flex;align-items:center;gap:8px}
+  .foot{position:absolute;left:64px;bottom:64px;width:500px;font:600 14px ${c.font};color:#585858;display:flex;align-items:center;gap:8px}
   .card{position:absolute;left:865px;top:40px;width:265px;height:800px;border-radius:22px;overflow:hidden;
         box-shadow:0 18px 50px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.06);background:#F7F7F5}
   .card img{width:265px;display:block}
   </style></head><body>
-  <div class="left">
+  <div class="left" dir="${c.dir || "ltr"}">
     <div class="eyebrow"><span class="dot"></span>FOCUS TUBE</div>
     <h1>${k.headline}</h1>
     <p>${k.sub}</p>
     <div class="pills">${k.pills.map((x) => `<span class="pill">${x}</span>`).join("")}</div>
   </div>
-  <div class="foot"><span class="dot"></span>${c.footer}</div>
+  <div class="foot" dir="${c.dir || "ltr"}"><span class="dot"></span>${c.footer}</div>
   <div class="card"><img src="${popupFile}"></div>
   </body></html>`;
 }

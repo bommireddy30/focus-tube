@@ -118,9 +118,11 @@ a real creator or real personal viewing history.
 
 `<lang>/popup-blocking.png` and `<lang>/popup-stats.png` — the same two branded popup screenshots, with the
 popup forced to that language (`popup.html?lang=xx`) and the composite's
-headline, sub-copy, pills, and footer translated. Upload them under the
-matching language in the dashboard's Store listing; everything else is
-shared with English.
+headline, sub-copy, pills, and footer translated. `<lang>/youtube-search.png`
+and `<lang>/youtube-watch.png` are the localized counterparts of the
+YouTube shots (see below). Upload all four under the matching language
+in the dashboard's Store listing; only `youtube-home.png` is shared with
+English.
 
 Unlike the English originals, the template for these is checked in:
 `capture-localized.js` loads the extension into Edge (see the
@@ -133,3 +135,20 @@ breaks mid-word (チャ/ンネル). Thai copy does too, for the same reason
 (Thai has no spaces between words), and its headline gets a taller
 line-height so stacked vowel marks aren’t clipped. Pass a language list
 as the third argument (`... <outDir> vi,th`) to regenerate only those.
+Devanagari (Hindi) gets the same taller headline line-height. Arabic
+copy is laid out right-to-left (`dir: "rtl"` in its `COPY` entry).
+
+`capture-youtube.js` makes the localized YouTube shots: live, signed-out
+YouTube with the extension loaded at its defaults, with the UI language
+and region forced per market (`hl`/`gl` in `MARKETS`). The search shot
+uses an "easy recipes" query in each language (harmless results that
+normally include a Shorts shelf); the watch shot is "Me at the zoo",
+like the English one. Same usage, the same 24-bit conversion, and the
+same optional language list as above. Live pages differ on every load,
+so the script removes ad slots (third-party brands, targeted at the
+capturing machine's location rather than `gl`) and reloads up to six
+times while an on-screen title matches its `AVOID` pattern. That only
+catches the obvious, so **look at every capture before uploading**;
+when one market keeps serving something unsuitable, try a neighboring
+`gl` for that language (Spanish's watch shot used `PE`). The home feed
+isn't localized: signed out, YouTube now shows an empty home page.
