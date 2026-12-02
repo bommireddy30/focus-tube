@@ -127,8 +127,17 @@ html.focustube-calm-mode ytd-notification-topbar-button-renderer [class*="badge-
 }
 
 /* Thumbnail hover-autoplay preview — see pauseHoverPreviews() in
-   content.js for why this also needs a JS-side pause, not just hiding. */
-html.focustube-calm-mode ytd-video-preview {
+   content.js for why this also needs a JS-side pause, not just hiding.
+   ytd-video-preview-loader is the newer wrapper around it: it anchors an
+   invisible hit-box over the hovered thumbnail, so hiding only the inner
+   preview left that box on top, stealing the hover (thumbnail re-blurred
+   instantly) and swallowing clicks (only the title opened the video).
+   animated-thumbnail-overlay-view-model is the lockup cards' animated
+   hover preview — an unblurred animated webp laid over the thumbnail,
+   with the same hover-stealing effect. */
+html.focustube-calm-mode ytd-video-preview,
+html.focustube-calm-mode ytd-video-preview-loader,
+html.focustube-calm-mode animated-thumbnail-overlay-view-model {
   display: none !important;
 }
 
@@ -193,7 +202,8 @@ html.focustube-calm-mode ytd-thumbnail,
 html.focustube-calm-mode yt-image,
 html.focustube-calm-mode #thumbnail,
 html.focustube-calm-mode ytd-moving-thumbnail-renderer,
-html.focustube-calm-mode ytd-playlist-thumbnail {
+html.focustube-calm-mode ytd-playlist-thumbnail,
+html.focustube-calm-mode yt-thumbnail-view-model {
   overflow: hidden !important;
 }
 
@@ -201,7 +211,8 @@ html.focustube-calm-mode ytd-thumbnail img,
 html.focustube-calm-mode yt-image img,
 html.focustube-calm-mode #thumbnail img,
 html.focustube-calm-mode ytd-moving-thumbnail-renderer img,
-html.focustube-calm-mode ytd-playlist-thumbnail img {
+html.focustube-calm-mode ytd-playlist-thumbnail img,
+html.focustube-calm-mode yt-thumbnail-view-model img {
   filter: saturate(0.3) contrast(0.85) brightness(0.96) hue-rotate(-12deg) blur(4.5px) !important;
   transform: scale(1.16) skewX(-8deg) skewY(3deg) !important;
   transition: filter 0.15s ease-out, transform 0.15s ease-out !important;
@@ -211,7 +222,8 @@ html.focustube-calm-mode ytd-thumbnail:hover img,
 html.focustube-calm-mode yt-image:hover img,
 html.focustube-calm-mode #thumbnail:hover img,
 html.focustube-calm-mode ytd-moving-thumbnail-renderer:hover img,
-html.focustube-calm-mode ytd-playlist-thumbnail:hover img {
+html.focustube-calm-mode ytd-playlist-thumbnail:hover img,
+html.focustube-calm-mode yt-thumbnail-view-model:hover img {
   filter: saturate(0.3) contrast(0.85) brightness(0.96) hue-rotate(-12deg) blur(0) !important;
   transform: none !important;
 }

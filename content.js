@@ -128,7 +128,7 @@
     "ytd-rich-section-renderer, ytd-item-section-renderer, grid-shelf-view-model, " +
     "yt-shelf-view-model, ytd-rich-item-renderer, ytd-video-renderer, " +
     "ytd-compact-video-renderer, ytd-grid-video-renderer, ytd-reel-item-renderer, " +
-    "yt-lockup-view-model, ytm-shorts-lockup-view-model";
+    "yt-lockup-view-model, ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2";
 
   // Item-level only (no shelves/sections) — this is what keyword scanning
   // enumerates directly as "one video card" each. Deliberately narrower
@@ -140,7 +140,7 @@
   const VIDEO_ITEM_SELECTORS =
     "ytd-rich-item-renderer, ytd-video-renderer, ytd-compact-video-renderer, " +
     "ytd-grid-video-renderer, ytd-reel-item-renderer, yt-lockup-view-model, " +
-    "ytm-shorts-lockup-view-model";
+    "ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2";
 
   const CHIP_SELECTOR =
     "yt-chip-cloud-chip-renderer, tp-yt-paper-tab, ytd-search-filter-renderer, " +
@@ -567,7 +567,13 @@
   // History surface (see the blockContinueWatching call site in
   // runAllPasses) — hiding every partially-watched video there would
   // defeat the page's own purpose.
-  const RESUME_OVERLAY_SELECTOR = "ytd-thumbnail-overlay-resume-playback-renderer";
+  // YouTube's current bundle no longer defines the ytd-* tag; lockup cards
+  // draw the bar as yt-thumbnail-overlay-progress-bar-view-model, and the
+  // ytw-* renderer is the other name the bundle ships. The old tag stays
+  // for builds that still render it.
+  const RESUME_OVERLAY_SELECTOR =
+    "ytd-thumbnail-overlay-resume-playback-renderer, ytw-thumbnail-overlay-resume-playback-renderer, " +
+    "yt-thumbnail-overlay-progress-bar-view-model";
 
   function hideContinueWatchingCards() {
     let count = 0;
@@ -597,9 +603,13 @@
   //   - .ytp-modern-videowall-still — the newer full-viewport grid's tiles
   //     (no shared outer container confirmed, so matched at the tile level)
   //   - .ytp-ce-element — the corner teaser card during playback
+  //   - .ytp-fullscreen-grid — the modern grid's outer container (holds the
+  //     .ytp-modern-videowall-still tiles plus its own hover overlay and
+  //     expand button, which tile-level hiding left behind)
   // alreadyHandled() means hiding .html5-endscreen first makes the
   // redundant .ytp-videowall-still matches inside it a no-op, not a bug.
-  const ENDSCREEN_SELECTOR = ".html5-endscreen, .ytp-modern-videowall-still, .ytp-ce-element";
+  const ENDSCREEN_SELECTOR =
+    ".html5-endscreen, .ytp-fullscreen-grid, .ytp-modern-videowall-still, .ytp-ce-element";
 
   function hideEndscreenSuggestions() {
     let count = 0;
@@ -636,6 +646,10 @@
     let count = 0;
     for (const container of deepQueryAll(AUTOPLAY_TOGGLE_SELECTOR)) {
       if (alreadyHandled(container)) continue;
+      // The up-next countdown's "Cancel autoplay" button also matches the
+      // aria-label fallback; hiding it would remove the way out of a
+      // countdown if autoplay ever does fire.
+      if (container.closest && container.closest(".ytp-autonav-endscreen-countdown-overlay")) continue;
       const toggle = findToggleSwitch(container);
       if (toggle && isSwitchOn(toggle)) {
         toggle.click();
@@ -770,16 +784,28 @@
       img.style.setProperty("filter", THUMBNAIL_DISTORT_FILTER, "important");
       img.style.setProperty("transform", THUMBNAIL_DISTORT_TRANSFORM, "important");
       img.style.setProperty("transition", THUMBNAIL_TRANSITION, "important");
-      img.addEventListener("mouseenter", () => {
-        img.style.setProperty("filter", THUMBNAIL_NORMAL_FILTER, "important");
-        img.style.setProperty("transform", THUMBNAIL_NORMAL_TRANSFORM, "important");
-        spawnThumbnailGlow(img);
-      });
-      img.addEventListener("mouseleave", () => {
-        img.style.setProperty("filter", THUMBNAIL_DISTORT_FILTER, "important");
-        img.style.setProperty("transform", THUMBNAIL_DISTORT_TRANSFORM, "important");
-        spawnThumbnailGlow(img);
-      });
+      // Hover is tracked on the thumbnail's link, not the <img>: YouTube
+      // layers badges and hover overlays over the image inside that link,
+      // and each one fired mouseleave on the <img> and re-blurred it while
+      // the cursor was still over the thumbnail. The dataset guard keeps
+      // these listeners inert after Calm Mode is switched off (they can't
+      // be removed, and a later re-enable binds a fresh pair).
+      if (!img.dataset.focustubeHoverBound) {
+        const hoverTarget = closestAcrossShadow(img, "a[href]") || img.parentElement || img;
+        hoverTarget.addEventListener("mouseenter", () => {
+          if (!img.dataset.focustubeBlurred) return;
+          img.style.setProperty("filter", THUMBNAIL_NORMAL_FILTER, "important");
+          img.style.setProperty("transform", THUMBNAIL_NORMAL_TRANSFORM, "important");
+          spawnThumbnailGlow(img);
+        });
+        hoverTarget.addEventListener("mouseleave", () => {
+          if (!img.dataset.focustubeBlurred) return;
+          img.style.setProperty("filter", THUMBNAIL_DISTORT_FILTER, "important");
+          img.style.setProperty("transform", THUMBNAIL_DISTORT_TRANSFORM, "important");
+          spawnThumbnailGlow(img);
+        });
+        img.dataset.focustubeHoverBound = "1";
+      }
       if (img.dataset) img.dataset.focustubeBlurred = "1";
     }
   }
@@ -869,7 +895,7 @@
   const CHANNEL_LINK_SELECTOR =
     "ytd-channel-name a[href], #channel-name a[href], #text.ytd-channel-name a[href], " +
     "yt-formatted-string#text a[href], ytd-video-owner-renderer a[href], " +
-    "#byline a[href], ytd-video-meta-block a[href]";
+    "#byline a[href], ytd-video-meta-block a[href], yt-content-metadata-view-model a[href]";
 
   // Pulls the stable identifier out of a channel URL/path — the part that
   // survives a channel renaming itself, unlike its display name.

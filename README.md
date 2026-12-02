@@ -55,9 +55,10 @@ request back to youtube.com itself to read a video's category; see
   exact heading text "Explore more topics".
 - **Continue watching** — any video card showing YouTube's own "resume
   where you left off" progress bar, wherever it shows up (Home,
-  Subscriptions, search, etc.) — matched structurally via the
-  `ytd-thumbnail-overlay-resume-playback-renderer` element YouTube renders
-  into the thumbnail for a partially-watched video, the same
+  Subscriptions, search, etc.) — matched structurally via the progress-bar
+  element YouTube renders into the thumbnail for a partially-watched video
+  (`yt-thumbnail-overlay-progress-bar-view-model` on current cards, plus the
+  older `ytd-`/`ytw-thumbnail-overlay-resume-playback-renderer`), the same
   "match by element, not text" approach `GENERIC_SHORTS_LINK` and
   `MIX_LINK_SELECTOR` use. Deliberately skipped on the History page itself
   — hiding every partially-watched video there would defeat the point of
@@ -833,3 +834,34 @@ It is popup-only, never injected into YouTube, and disclosed in the
 listing description. `manifest.json` bumped 3.8.13 → 3.8.14.
 `focus-tube-v3.8.14.zip` is packaged and ready to upload (older zips
 removed).
+
+**3.8.15 release notes:** catches up with YouTube's latest markup
+changes, checked against the live site on 2026-12-02. "Continue watching" had
+stopped working because YouTube's bundle no longer ships
+`ytd-thumbnail-overlay-resume-playback-renderer`. The resume bar on
+current cards is `yt-thumbnail-overlay-progress-bar-view-model`, which is
+now matched along with the old tag and its `ytw-` variant. Blocked
+channels now match by `@handle` on the newer `yt-lockup-view-model`
+cards (channel pages, home, watch sidebar), whose channel link sits in
+`yt-content-metadata-view-model`; before this, those cards only matched
+by name. The end-of-video suggestion block now also removes the modern
+grid's outer `.ytp-fullscreen-grid`, which used to leave its hover
+overlay and expand button behind after the tiles were hidden. The
+Autoplay pass no longer hides the up-next countdown's "Cancel autoplay"
+button, which the `aria-label` fallback had started matching. Calm
+Mode's CSS thumbnail rule also covers `yt-thumbnail-view-model`, and the
+Shorts card lists include the new `ytm-shorts-lockup-view-model-v2`
+wrapper.
+
+Also in 3.8.15: Calm Mode broke clicking and hover on thumbnails.
+YouTube now wraps the hover preview in `ytd-video-preview-loader`, which
+anchors an invisible hit-box over the hovered thumbnail; Calm Mode hid
+only the inner `ytd-video-preview`, so the empty box stayed on top,
+swallowing clicks (only the title opened the video) and re-blurring the
+thumbnail the moment it was hovered. The loader is now hidden too, as is
+`animated-thumbnail-overlay-view-model`, the lockup cards' animated hover
+preview, which played unblurred over the thumbnail. The un-blur now
+listens on the thumbnail's link rather than the `<img>`, so badges and
+overlays inside it no longer flip the blur back on, and its listeners do
+nothing after Calm Mode is switched off. `manifest.json` bumped
+3.8.14 → 3.8.15.
